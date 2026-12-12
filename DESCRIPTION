@@ -37,8 +37,9 @@ Suggests:
     testthat (>= 2.1.0),
     covr
 VignetteBuilder: knitr
-URL: https://github.com/LieberInstitute/brainflowprobes
-BugReports: https://support.bioconductor.org/t/brainflowprobes
+URL: https://github.com/LieberInstitute/brainflowprobes,
+    https://research.libd.org/brainflowprobes/
+BugReports: https://support.bioconductor.org/tag/brainflowprobes
 biocViews: Coverage, Visualization, ExperimentalDesign, Transcriptomics, 
     FlowCytometry, GeneTarget
 Roxygen: list(markdown = TRUE)

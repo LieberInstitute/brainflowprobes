@@ -8,6 +8,10 @@ from `biocthis` version 1.25.24, keeping the lines specific to `brainflowprobes`
 `biocthis::use_bioc_runiverse_action()`. It runs the same build, check, and
 `BiocCheck` steps that R-universe runs for Bioconductor packages. The `README`
 now has a badge for the results of this workflow.
+* The `URL` field of `DESCRIPTION` and `_pkgdown.yml` now include the URL of
+the documentation website, as `pkgdown::check_pkgdown()` requires. `BugReports`
+and the links to the Bioconductor support site now use the
+`https://support.bioconductor.org/tag/brainflowprobes` format.
 
 # brainflowprobes 1.1.1
 

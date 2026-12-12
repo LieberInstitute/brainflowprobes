@@ -12,7 +12,7 @@ Use these functions to characterize genomic regions for BrainFlow target probe d
 Useful links:
 \itemize{
   \item \url{https://github.com/LieberInstitute/brainflowprobes}
-  \item Report bugs at \url{https://support.bioconductor.org/t/brainflowprobes}
+  \item Report bugs at \url{https://support.bioconductor.org/tag/brainflowprobes}
 }
 
 }

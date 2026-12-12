@@ -25,6 +25,7 @@ dependencies](https://bioconductor.org/shields/dependencies/release/brainflowpro
 coverage](https://codecov.io/gh/LieberInstitute/brainflowprobes/branch/devel/graph/badge.svg)](https://codecov.io/gh/LieberInstitute/brainflowprobes?branch=devel)
 [![R build
 status](https://github.com/LieberInstitute/brainflowprobes/actions/workflows/check-bioc.yml/badge.svg)](https://github.com/LieberInstitute/brainflowprobes/actions/workflows/check-bioc.yml)
+[![r-universe](https://github.com/LieberInstitute/brainflowprobes/actions/workflows/r-universe.yml/badge.svg)](https://github.com/LieberInstitute/brainflowprobes/actions/workflows/r-universe.yml)
 [![GitHub
 issues](https://img.shields.io/github/issues/LieberInstitute/brainflowprobes)](https://github.com/LieberInstitute/brainflowprobes/issues)
 [![GitHub

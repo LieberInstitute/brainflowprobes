@@ -1,3 +1,11 @@
+# brainflowprobes 1.21.2
+
+SIGNIFICANT USER-VISIBLE CHANGES
+
+* `brainflowprobes` now uses `cli` and `rlang` for its error, warning, and other
+messages, following the tidyverse style, as done in `biocthis` for
+<https://github.com/lcolladotor/biocthis/issues/47>.
+
 # brainflowprobes 1.21.1
 
 MINOR IMPROVEMENTS

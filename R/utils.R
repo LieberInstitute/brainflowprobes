@@ -39,14 +39,10 @@ check_pdf <- function(PDF = "four_panels.pdf", OUTDIR = tempdir()) {
         pdf_file <- paste0(pdf_file, ".pdf")
     }
     if (file.exists(pdf_file)) {
-        stop(
-            paste(
-                "The file",
-                pdf_file,
-                "\nalready exists! Rename or erase it before proceeding."
-            ),
-            call. = FALSE
-        )
+        cli::cli_abort(c(
+            "This file already exists: {.file {pdf_file}}.",
+            "i" = "Rename or erase it before proceeding."
+        ))
     }
     return(pdf_file)
 }
@@ -127,45 +123,48 @@ get_region_cov <- function(
     } else {
         stopifnot(is.list(COVERAGE))
         if (!all(c("Sep", "Deg", "Cell", "Sort") %in% names(COVERAGE))) {
-            stop("'COVERAGE' should be a list with the elements:\n'",
-                paste(names(brainflowprobes::pd), collapse = "', '"), "'.",
-                call. = FALSE
-            )
+            cli::cli_abort(c(
+                "{.arg COVERAGE} should be a list with the elements:
+                {.val {names(brainflowprobes::pd)}}.",
+                "x" = "It is missing:
+                {.val {setdiff(names(brainflowprobes::pd), names(COVERAGE))}}."
+            ))
         }
         ## Keep the main ones (in case the user shuffled them)
         COVERAGE <- COVERAGE[names(brainflowprobes::pd)]
         if (!all(vapply(COVERAGE, is.list, logical(1)))) {
-            stop("Each of the elements of 'COVERAGE' should be a list of\n",
-                "region coverage data.frames as created by\n",
-                "brainflowprobes_cov().",
-                call. = FALSE
+            cli::cli_abort(
+                "Each of the elements of {.arg COVERAGE} should be a list of
+                region coverage data.frames as created by
+                {.fn brainflowprobes_cov}."
             )
         }
         if (!all(
             vapply(COVERAGE, function(x) is.data.frame(x[[1]]), logical(1))
         )) {
-            stop("Each of the elements of 'COVERAGE' should be a list of\n",
-                "region coverage data.frames as created by\n",
-                "brainflowprobes_cov().",
-                call. = FALSE
+            cli::cli_abort(
+                "Each of the elements of {.arg COVERAGE} should be a list of
+                region coverage data.frames as created by
+                {.fn brainflowprobes_cov}."
             )
         }
         if (!identical(
             vapply(brainflowprobes::pd, nrow, integer(1)),
             vapply(COVERAGE, function(x) ncol(x[[1]]), integer(1))
         )) {
-            stop("Each of the region coverage data.frame lists in 'COVERAGE'\n",
-                "should have a column per each of the samples in\n",
-                "brainflowprobes::pd.",
-                call. = FALSE
+            cli::cli_abort(
+                "Each of the region coverage data.frame lists in
+                {.arg COVERAGE} should have a column per each of the samples
+                in {.code brainflowprobes::pd}."
             )
         }
         if (length(unique(
             vapply(COVERAGE, function(x) nrow(x[[1]]), integer(1))
         )) != 1) {
-            stop("Each of the region coverage data.frames inside 'COVERAGE'\n",
-                "should have the same number of rows (1 row per base-pair).",
-                call. = FALSE
+            cli::cli_abort(
+                "Each of the region coverage data.frames inside
+                {.arg COVERAGE} should have the same number of rows (1 row
+                per base-pair)."
             )
         }
         regionCov <- COVERAGE

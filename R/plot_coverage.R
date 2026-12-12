@@ -140,7 +140,9 @@ plot_coverage <- function(
 }
 
 .view_pdf <- function(pdf_file) {
-    message(paste0(Sys.time(), " Completed! Check for ", pdf_file, "."))
+    cli::cli_inform(c(
+        "i" = "{format(Sys.time())} Completed! Check for {.file {pdf_file}}."
+    ))
     if (interactive()) {
         utils::browseURL(pdf_file)
     }

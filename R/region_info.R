@@ -104,10 +104,9 @@ region_info <- function(
             "region_info.csv"
         )
         if (file.exists(csv_path)) {
-            stop(paste(
-                "The file",
-                csv_path,
-                "already exists! Rename or erase it before proceeding."
+            cli::cli_abort(c(
+                "This file already exists: {.file {csv_path}}.",
+                "i" = "Rename or erase it before proceeding."
             ))
         }
         utils::write.csv(df,
@@ -117,16 +116,18 @@ region_info <- function(
         )
 
         if (!file.exists(csv_path)) {
-            stop(paste(
+            cli::cli_abort(c(
                 "Check that the specified path exists.",
-                "(Are you missing a backslash?)"
+                "x" = "{.file {csv_path}} was not created.",
+                "i" = "Are you missing a backslash?"
             ))
         }
     }
 
-    message(
-        "Completed! If CSV=TRUE, check for region_info.csv in the temporary\n",
-        "directory (i.e. tempdir()) unless otherwise specified in OUTDIR."
-    )
+    cli::cli_inform(c(
+        "i" = "Completed! If {.code CSV = TRUE}, check for
+        {.file region_info.csv} in the temporary directory (i.e.
+        {.code tempdir()}) unless otherwise specified in {.arg OUTDIR}."
+    ))
     return(df)
 }

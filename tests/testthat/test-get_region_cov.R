@@ -24,7 +24,7 @@ test_that("get_region_cov", {
                 "Sort" = matrix()
             )
         ),
-        "region coverage data.frames"
+        "data.frames as created by"
     )
     expect_error(
         get_region_cov(
@@ -35,7 +35,7 @@ test_that("get_region_cov", {
                 "Sort" = list("1" = matrix())
             )
         ),
-        "region coverage data.frames"
+        "data.frames as created by"
     )
     expect_error(
         get_region_cov(
@@ -46,7 +46,7 @@ test_that("get_region_cov", {
                 "Sort" = list("1" = data.frame())
             )
         ),
-        "should have a column per each of the samples in"
+        "column per each of the samples in"
     )
     expect_error(
         get_region_cov(
@@ -57,6 +57,6 @@ test_that("get_region_cov", {
                 "Sort" = list("1" = data.frame(matrix(ncol = 12)))
             )
         ),
-        "should have the same number of rows"
+        "the same number of rows"
     )
 })

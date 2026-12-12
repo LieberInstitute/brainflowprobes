@@ -1,7 +1,7 @@
 Package: brainflowprobes
 Type: Package
 Title: Plots and annotation for choosing BrainFlow target probe sequence 
-Version: 1.21.1
+Version: 1.21.2
 Date: 2026-12-12
 Authors@R: c(person("Amanda", "Price", email = "amanda.joy.price@gmail.com", 
   role = c("aut", "cre"), comment = c(ORCID = "0000-0001-7352-3732")),
@@ -18,12 +18,14 @@ Imports:
     Biostrings (>= 2.52.0),
     BSgenome.Hsapiens.UCSC.hg19 (>= 1.4.0),
     bumphunter (>= 1.26.0),
+    cli (>= 3.6.0),
     cowplot (>= 1.0.0),
     derfinder (>= 1.18.1),
     derfinderPlot (>= 1.18.1),
     GenomicRanges (>= 1.36.0),
     ggplot2 (>= 3.1.1),
     RColorBrewer (>= 1.1),
+    rlang (>= 1.0.0),
     utils,
     grDevices,
     GenomicState (>= 0.99.7)

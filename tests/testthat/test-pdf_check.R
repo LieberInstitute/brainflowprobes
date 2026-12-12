@@ -57,6 +57,6 @@ dev.off()
 test_that("check_pdf part two", {
     expect_error(
         check_pdf(basename(PDF), OUTDIR = tmp_dir),
-        "already exists! Rename or erase it"
+        "already exists"
     )
 })
